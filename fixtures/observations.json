@@ -1,0 +1,150 @@
+{
+  "resources": [
+    [
+      "root",
+      null,
+      "all"
+    ],
+    [
+      "refund",
+      "root",
+      "ops"
+    ],
+    [
+      "media",
+      "root",
+      "preview"
+    ],
+    [
+      "refund/2026",
+      "refund",
+      "ops"
+    ]
+  ],
+  "groups": {
+    "holiday": [
+      "temp-a",
+      "staff-b"
+    ],
+    "finance": [
+      "staff-b"
+    ]
+  },
+  "bindings": [
+    [
+      "root",
+      "group:holiday",
+      [
+        "read",
+        "write"
+      ],
+      null,
+      "allow"
+    ],
+    [
+      "media",
+      "temp-a",
+      [
+        "write"
+      ],
+      null,
+      "deny"
+    ],
+    [
+      "refund",
+      "group:finance",
+      [
+        "read"
+      ],
+      "ops",
+      "allow"
+    ],
+    [
+      "refund/2026",
+      "temp-a",
+      [
+        "read"
+      ],
+      null,
+      "allow"
+    ]
+  ],
+  "leases": [
+    [
+      "l-old",
+      "temp-a",
+      "refund/2026",
+      "write",
+      28
+    ],
+    [
+      "l-staff",
+      "staff-b",
+      "refund/2026",
+      "write",
+      55
+    ]
+  ],
+  "closure": {
+    "principal": "temp-a",
+    "resources": [
+      "refund/2026",
+      "media"
+    ],
+    "mustKeep": [
+      [
+        "staff-b",
+        "refund/2026",
+        "write"
+      ]
+    ]
+  },
+  "events": [
+    [
+      4,
+      "closure-request",
+      "temp-a"
+    ],
+    [
+      6,
+      "directory-ack",
+      "membership/remove",
+      "holiday",
+      "temp-a"
+    ],
+    [
+      9,
+      "move",
+      "refund/2026",
+      "media"
+    ],
+    [
+      12,
+      "role-probe",
+      "staff-b",
+      "refund/2026",
+      "write",
+      "denied"
+    ],
+    [
+      15,
+      "lease-revoke",
+      "l-old",
+      "unknown"
+    ],
+    [
+      20,
+      "lease-revoke",
+      "l-old",
+      "confirmed"
+    ]
+  ],
+  "requiredContinuity": [
+    0,
+    60
+  ],
+  "scopePins": [
+    "refund/2026",
+    "media"
+  ]
+}
